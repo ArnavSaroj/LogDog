@@ -1,0 +1,48 @@
+name: LogDog CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  go-test:
+    name: Go Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Vet packages
+        run: go vet ./...
+
+      - name: Run unit & contract tests (with race detector)
+        run: go test -race -v ./...
+
+  ai-test:
+    name: Python AI Service Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install & test if ai/requirements.txt exists
+        run: |
+          if [ -f ai/requirements.txt ]; then
+            pip install -r ai/requirements.txt pytest
+            pytest ai/
+          else
+            echo "Skipping AI tests until ai/requirements.txt is added."
+          fi

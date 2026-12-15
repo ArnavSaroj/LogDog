@@ -1,0 +1,40 @@
+# Go build outputs & test artifacts
+/bin/
+*.exe
+*.out
+*.test
+coverage.txt
+
+# Broker storage data, segment files & downloaded Loghub datasets
+data/
+datasets/
+*.log
+*.index
+*.bloom
+*.seg
+*.wal
+*.db
+
+# Python AI service (ai/)
+ai/.venv/
+ai/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+ai/models/*.pkl
+ai/models/*.pt
+
+# Web dashboard (web/)
+web/node_modules/
+web/dist/
+
+# Secrets & local environment
+.env
+.env.*
+
+# Editor & OS junk (including LogDog.code-workspace)
+*.code-workspace
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
