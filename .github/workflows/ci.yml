@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   go-test:
     name: Go Build & Test
@@ -20,11 +23,24 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Build
+        run: make build
+
       - name: Vet packages
         run: go vet ./...
 
       - name: Run unit & contract tests (with race detector)
         run: go test -race -v ./...
+
+  scripts-test:
+    name: Dataset Script Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Offline test of fetch_loghub.sh
+        run: make test-scripts
 
   ai-test:
     name: Python AI Service Test
